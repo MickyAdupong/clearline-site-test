@@ -1,0 +1,1655 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║       CLEARLINE CLEANING GROUP — DEFINITIVE BUILD PROMPT v6          ║
+║  Premium website + booking engine + visual admin CMS                 ║
+║                                                                      ║
+║  FILES TO BUILD:                                                     ║
+║  index.html              Home                                        ║
+║  residential.html        Residential Cleaning (hub + calculator)     ║
+║  commercial.html         Commercial Cleaning                         ║
+║  end-of-tenancy.html     End of Tenancy Cleaning                     ║
+║  airbnb.html             Airbnb Cleaning (calculator)                ║
+║  post-construction.html  Post-Construction Cleaning                  ║
+║  specialist.html         Specialist Cleaning (calculator + booking)  ║
+║  about.html              About ClearLine                             ║
+║  faq.html                FAQ                                         ║
+║  contact.html            Contact / Book                              ║
+║  booking.html            Specialist booking engine                   ║
+║  admin.html              Visual admin CMS dashboard                  ║
+║  privacy-policy.html     Privacy policy                              ║
+║  terms.html              Terms, cookies, T&Cs                        ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Every file: self-contained HTML, all CSS and JS inline.
+External allowed: Google Fonts, Font Awesome CDN, Chart.js CDN,
+Stripe.js (loaded conditionally when Stripe key is set in admin).
+Deployable to Cloudflare Pages as static site.
+All dynamic data via localStorage. No backend required.
+CODE COMMENT in every form and payment area:
+"Connect backend API before go-live to persist data,
+ send emails, and activate payment processing."
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              FINAL PREMIUM RULE — READ FIRST                        ║
+║         GOVERNS EVERY PAGE, CALCULATOR, AND COPY DECISION           ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+THE SITE MUST FEEL LIKE A PREMIUM LOCAL CLEANING BRAND.
+Easy to understand. Easy to trust. No clutter. No noise.
+
+WHAT TO KEEP:
+  Elegant, simple navigation — EXACTLY 5 top-level items.
+  Clean Services dropdown with exactly 6 items.
+  Honest starting-from pricing.
+  Premium tone throughout.
+
+WHAT TO REMOVE / NOT BUILD:
+  No separate areas page.
+  No separate reviews page.
+  No cluttered top navigation with too many items.
+  No Areas, Reviews, or extra pages in the nav.
+  No definitive or fixed pricing anywhere.
+  No excessive service duplication across pages.
+  No budget-cleaning language anywhere.
+
+NAV MUST LOOK EXACTLY LIKE THIS (left to right):
+  [Logo] --- Home  Services▾  About  FAQ  Contact/Book --- [Request a Tailored Quote button]
+  The Services item has a hover dropdown with 6 service links.
+  Nothing else. No extra items. No icon nav. No mega-menu.
+
+CALCULATOR SCOPE — ENFORCE STRICTLY:
+  Calculator applies to:
+    Residential Cleaning (one-off standard or deep)
+    Airbnb / Short-Let Cleaning
+    Specialist Cleaning (add-on services)
+  Tailored quote only (no calculator) for:
+    Commercial Cleaning
+    End of Tenancy Cleaning
+    Post-Construction Cleaning
+
+REGULAR / PERIODIC CLEANING RULE:
+  Regular and periodic cleaning is NEVER in the calculator.
+  It lives on the Residential page as a service description.
+  CTA for regular/periodic: contact us to discuss.
+  Deep clean first recommendation must appear when property
+  condition is not good, with this exact wording:
+  "If your property needs more than routine maintenance, we
+   recommend starting with a deep clean before moving to a
+   regular or periodic schedule."
+
+PRICING LANGUAGE — USE ONLY THESE FORMS:
+  Starting from £X
+  Estimated from £X
+  From £X
+  NEVER present any price as final or definite.
+  NEVER use: fixed price, exact quote, guaranteed price.
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                 PREMIUM BRAND DIRECTION                              ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+POSITIONING:
+Premium cleaning concierge for affluent homes, professional businesses,
+and construction projects across Aberdeen and Aberdeenshire.
+Brand feel: quiet luxury. Polished. Reliable. Detail-focused.
+Emotional goal: "Organised, reliable, and worth paying more for."
+
+PERSONALITY:
+  Professional. Discreet. Calm. Efficient. Detail-focused.
+  Human. Premium. Confident.
+  NOT loud. NOT cluttered. NOT cheap. NOT salesy.
+
+CSS VARIABLES (every file, :root):
+  --cl-primary:   #667a99;   /* Steel Blue — nav, headings, icons */
+  --cl-accent:    #5f029a;   /* Purple — CTAs, active, progress */
+  --cl-orange:    #ff6002;   /* Micro-accent — one per page max */
+  --cl-white:     #ffffff;
+  --cl-offwhite:  #f7f6fc;
+  --cl-lightgrey: #f4f6fb;
+  --cl-text:      #233047;
+  --cl-muted:     #6d7890;
+  --cl-border:    #d8dfeb;
+  --cl-dark:      #0d0d1a;
+  --cl-success:   #0f8a5f;
+  --cl-error:     #c0392b;
+
+On every page load: read localStorage "clearline_theme" and
+override any CSS variables that are set. This enables admin
+colour changes to reflect sitewide instantly.
+
+TYPOGRAPHY:
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800;900&display=swap');
+  Headlines:  Nunito 800, letter-spacing 0.02em, line-height 1.2
+  Subheads:   Nunito 300, line-height 1.5
+  Body:       Nunito 400, line-height 1.7
+  Emphasis:   Nunito 700
+  All sizes in rem. Generous. Never cramped.
+  Font override via clearline_theme.fontFamily if set.
+
+LAYOUT:
+  Light backgrounds dominant. Generous white space.
+  One idea per section. 8-16px border radius.
+  Soft shadows. Fine borders. Mobile-first.
+  No loud gradients. No clutter. No busy grids.
+
+IMAGERY:
+  CSS placeholders (no actual images required).
+  Light grey block with subtle gradient + centred italic label.
+  e.g. "Bright clean home interior", "Modern office space".
+  Admin can replace with real URLs via clearline_content.
+
+TONE OF VOICE:
+  Trusted partner. Premium edge. Never salesy.
+  Never: "cheap", "affordable", "deals", "best prices".
+  Always: "tailored", "trusted", "standards", "peace of mind".
+  Primary CTA: "Request a tailored quote"
+  Secondary CTA: "Check availability"
+  Tertiary: "Speak to the team"
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              SHARED ELEMENTS — EVERY PAGE                           ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+CONTENT LOADING (DOMContentLoaded, every page, before paint):
+  1. Read "clearline_theme" -> apply CSS variable overrides
+  2. Read "clearline_content" -> update logo, tagline, nav, hero,
+     footer, business info
+  3. Read "clearline_pricing_v2" -> update all displayed prices
+  4. Read "clearline_seo" -> update meta title and description
+
+LOGO: <img src="./clearliners.png" alt="ClearLine Cleaning Group"
+      style="height:60px">
+  Dark backgrounds: filter: brightness(0) invert(1)
+  Admin overrides via clearline_content.logo
+
+CONTACT (admin-editable):
+  Phone/WhatsApp: 01224 600336
+  Email:          info@clearlineclean.co.uk
+  Address:        Suite 2/3, 2nd Floor, 48 West George Street,
+                  Glasgow, G2 1BP
+  WhatsApp:       https://wa.me/441224600336
+
+SOCIAL (admin-editable):
+  Facebook:  https://www.facebook.com/share/1BKfPwZMav/
+  TikTok:    https://www.tiktok.com/@clearlinecleaninguk
+  LinkedIn:  https://www.linkedin.com/company/clearline-cleaning-group/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NAVIGATION (sticky, on EVERY page — build this exactly)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HARD RULE: The navigation contains EXACTLY five visible items.
+No more. No less. Do not add extra links. Do not create a
+mega-menu. Do not duplicate service pages as top-level items.
+
+DESKTOP LAYOUT (min-width 768px):
+  [LOGO left]   [nav links centre]   [CTA button right]
+
+Nav links — exactly these five, in this order:
+  Home          -> index.html
+  Services      -> dropdown (see below)
+  About         -> about.html
+  FAQ           -> faq.html
+  Contact / Book-> contact.html
+
+"Services" opens a clean dropdown on hover (desktop) / tap (mobile):
+  Residential Cleaning    -> residential.html
+  Commercial Cleaning     -> commercial.html
+  End of Tenancy Cleaning -> end-of-tenancy.html
+  Airbnb Cleaning         -> airbnb.html
+  Post-Construction       -> post-construction.html
+  Specialist Cleaning     -> specialist.html
+  Dropdown style: white bg, 1px var(--cl-border) border,
+  8px border-radius bottom corners, soft box-shadow,
+  min-width 220px, each item 44px tall, hover: var(--cl-offwhite).
+
+CTA button (right side, always visible):
+  Text: "Request a Tailored Quote"
+  Style: var(--cl-accent) bg (#5f029a), white text, Nunito 700,
+  padding 12px 24px, border-radius 8px, no border.
+  Links to: contact.html
+  Hover: slightly darker purple (darken 10%).
+
+NAVBAR CONTAINER:
+  Position: sticky top: 0, z-index: 1000.
+  Background: #ffffff.
+  Border-bottom: 1px solid var(--cl-border).
+  Box-shadow: 0 2px 8px rgba(0,0,0,0.06).
+  Height: 72px on desktop, 64px on mobile.
+  Padding: 0 24px desktop, 0 16px mobile.
+
+NAV LINK STYLES:
+  Font: Nunito 400, 15px, var(--cl-text) (#233047).
+  Hover: colour changes to var(--cl-primary) (#667a99).
+  Active page: Nunito 700, var(--cl-primary) colour.
+  Letter-spacing: normal. No underlines.
+  Gap between links: 32px on desktop.
+
+SCROLL BEHAVIOUR:
+  On scroll DOWN more than 60px: translateY(-100%), transition 0.3s.
+  On scroll UP: translateY(0), transition 0.3s.
+  Pure JS with requestAnimationFrame.
+
+MOBILE LAYOUT (max-width 767px):
+  Left: Logo (48px height).
+  Right: hamburger icon (three lines, 24px, var(--cl-text)).
+  Tapping hamburger: slides down full-width menu below header.
+  Mobile menu contains all five links stacked vertically.
+  "Services" expands inline to show 6 sub-links indented.
+  CTA button full width at bottom of mobile menu.
+  Tapping any link closes the mobile menu.
+  Overlay behind menu: semi-transparent dark, tapping closes.
+
+ACTIVE STATE:
+  Highlight the nav link matching the current page.
+  Use JS to add class "active" based on window.location.pathname.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FOOTER (all pages)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Background: var(--cl-dark). White text.
+Three columns:
+  Col 1: Logo (white filter) + tagline + short brand description
+  Col 2: Services links (all 6 service pages)
+  Col 3: Contact (phone, email, address) + social icons
+Bottom bar: copyright + Privacy Policy | Cookie Policy | Terms
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHATSAPP FLOATING BUTTON (all pages)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Fixed bottom-right, 56px circle, #25D366 green.
+Font Awesome fa-whatsapp, white.
+href="https://wa.me/441224600336" target="_blank".
+Tooltip: "Chat on WhatsApp". z-index: 9999.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COOKIE BANNER (all pages — UK GDPR / PECR)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Three EQUAL-WEIGHT buttons (PECR legal requirement):
+  "Accept All" (var --cl-accent bg, white) |
+  "Reject Non-Essential" (var --cl-primary bg, white) |
+  "Manage Preferences" (white bg, dark border)
+Manage Preferences modal:
+  Essential (locked ON) | Analytics (off) | Marketing (off)
+  "Save Preferences" -> var(--cl-accent)
+localStorage "clearline_cookie_consent" JSON.
+Never show again once choice is made.
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                    index.html — HOME                                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+STRUCTURE (in order, no extras):
+  1. Hero
+  2. Service split
+  3. Trust statement
+  4. How It Works
+  5. Short service preview
+  6. Testimonials (inline — no separate reviews page)
+  7. FAQ teaser
+  8. CTA band
+
+━━━ HERO ━━━
+Background: var(--cl-offwhite), subtle CSS diagonal texture.
+Headline Nunito 800 var(--cl-text):
+  "Premium cleaning for homes, offices, and projects across
+   Aberdeen and Aberdeenshire."
+Subheadline Nunito 300 var(--cl-muted):
+  "ClearLine provides reliable, detail-led cleaning for clients
+   who want high standards and spaces that are easy to manage."
+Tagline pill var(--cl-accent) bg, white, small:
+  "Yes, we noticed that corner."
+TWO buttons:
+  "Request a Tailored Quote" var(--cl-accent) -> contact.html
+  "Check Availability" white bg var(--cl-primary) border -> contact.html
+Trust line below (small muted):
+  "Trusted by homeowners, businesses, and project teams
+   across Aberdeen and Aberdeenshire."
+
+━━━ SERVICE SPLIT ━━━
+Three elegant cards, CSS image placeholders, clean layout:
+  Residential Cleaning -> residential.html
+  Commercial Cleaning  -> commercial.html
+  Specialist Cleaning  -> specialist.html
+
+━━━ TRUST STATEMENT ━━━
+Full-width band, var(--cl-primary) bg, white text.
+Short punchy statement Nunito 800:
+  "Reliable. Detail-focused. Built around your standards."
+Three trust badges below: Fully Insured | Re-Clean Guarantee |
+Aberdeen and Aberdeenshire
+
+
+━━━ HOW IT WORKS ━━━
+Background: white.
+Heading: "How it works."
+Subheading: "From first visit to ongoing support — a simple, clear process."
+
+FOUR STEPS in a horizontal row on desktop, stacked on mobile.
+Each step: large step number circle (var(--cl-accent) bg, white number),
+bold step title (Nunito 800 var(--cl-text)),
+description paragraph (Nunito 400 var(--cl-muted)).
+Connecting dotted line between steps on desktop (CSS only, hidden mobile).
+
+STEP 1 — Choose Your Service
+"Select the cleaning service that suits your property — whether that
+is a one-off deep clean, a specialist service, or the start of a
+regular arrangement."
+
+STEP 2 — Get a Starting Price
+"Use our online calculator for residential and Airbnb cleans, or
+request a tailored quote for commercial, end of tenancy, and
+post-construction work. All prices are starting prices — your
+confirmed price is agreed before any work begins."
+
+STEP 3 — We Confirm and Prepare
+"Once we have reviewed your details and any photos you have shared,
+we confirm your price and schedule within 2 hours. We bring all
+products and equipment."
+
+STEP 4 — Your Space, Taken Care Of
+"We arrive on time, clean to a consistent premium standard, and
+communicate clearly throughout. If you want ongoing support, we
+make that easy to arrange."
+
+REGULAR CLEANING TEASER (below the four steps):
+Elegant soft info card, var(--cl-offwhite) bg, fine border:
+Heading: "Thinking about regular cleaning?"
+Copy: "Weekly and fortnightly cleans are available through our
+booking portal. Loyalty discounts unlock automatically after a
+period of regular bookings. For other schedules or ongoing
+arrangements, contact us and we will find what works best for you."
+TWO small links:
+  "Book a regular clean" -> booking.html
+  "Discuss a custom schedule" -> contact.html
+
+━━━ SERVICE PREVIEW ━━━
+Background: var(--cl-offwhite).
+Heading: "Our cleaning services."
+Six service cards 3x2 grid. Each: service name, one-line
+description, "Find out more" link. NO prices on homepage.
+  Residential Cleaning
+  Commercial Cleaning
+  End of Tenancy Cleaning
+  Airbnb Cleaning
+  Post-Construction Cleaning
+  Specialist Cleaning
+
+━━━ TESTIMONIALS ━━━
+Background: white.
+Heading: "What our clients say."
+Three elegant cards. Stars small and refined.
+  "Reliable, thorough, always on time. Six months and the
+   standard has never dropped." -- S.M., Aberdeen
+  "Brilliant end-of-tenancy clean. Full deposit returned."
+   -- J.T., Westhill
+  "All our Airbnb changeovers. Always immaculate."
+   -- P.K., Bridge of Don
+
+━━━ FAQ TEASER ━━━
+Background: var(--cl-offwhite).
+Four accordion FAQ items (preview only).
+"View all FAQs" -> faq.html
+
+━━━ FINAL CTA BAND ━━━
+Background: var(--cl-primary). White text.
+"Ready to make your space easier to manage?"
+"Request a Tailored Quote" white bg var(--cl-primary) text
+-> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              residential.html — RESIDENTIAL CLEANING                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+SEO: premium house cleaning Aberdeen, one-off home clean Aberdeen,
+     deep cleaning service Aberdeen, regular cleaner Aberdeen
+
+STRUCTURE (in order):
+  1. Hero
+  2. What it is / who it is for
+  3. Standard vs deep explanation
+  4. Four service sections
+  5. Quote calculator
+  6. FAQ
+  7. CTA
+
+━━━ HERO ━━━
+"Premium residential cleaning for Aberdeen homes."
+"From one-off deep cleans to regular arrangements -- ClearLine
+ brings detail and reliability to every visit."
+
+━━━ WHAT IT IS / WHO IT IS FOR ━━━
+Homeowners | Tenants | Landlords | HMO operators
+Short natural paragraphs. No bullet lists.
+
+━━━ STANDARD VS DEEP ━━━
+Two side-by-side cards explaining the difference.
+Standard Clean: thorough top-to-bottom clean of all main areas.
+Deep Clean: detailed clean including hard-to-reach areas, inside
+appliances, behind furniture, accumulated build-up.
+Both link to calculator below.
+
+━━━ FOUR SERVICE SECTIONS ━━━
+
+SECTION 1 -- Standard Cleaning:
+  One-off standard clean. Suitable as a regular top-up visit or
+  a single scheduled clean. CTA: "Get a starting price" ->
+  scroll to #calculator
+
+SECTION 2 -- Deep Cleaning:
+  Thorough, methodical clean covering everything routine cleaning
+  does not reach. Recommended as a first visit, post-renovation,
+  or when a property has not been professionally cleaned recently.
+  CTA: "Get a starting price" -> scroll to #calculator
+
+SECTION 3 -- Regular Cleaning (NO CALCULATOR):
+  Heading: "Regular Cleaning"
+  Copy: "If you are looking for a regular cleaning arrangement,
+  please contact us to discuss the property and the most suitable
+  schedule."
+  Include this wording: "If your property needs more than routine
+  maintenance, we recommend starting with a deep clean before
+  moving to a regular or periodic schedule."
+  CTA: "Contact us to discuss" -> contact.html
+  NO price shown. NO calculator. NO frequency dropdown.
+
+SECTION 4 -- Periodic Cleaning (NO CALCULATOR):
+  Heading: "Periodic Cleaning"
+  Copy: "For properties that need a thorough clean at regular
+  intervals -- monthly, quarterly, or as agreed. Contact us to
+  discuss what works best for your home."
+  Include: "If your property needs more than routine maintenance,
+  we recommend starting with a deep clean before moving to a
+  regular or periodic schedule."
+  CTA: "Contact us to discuss" -> contact.html
+  NO price shown. NO calculator.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUOTE CALCULATOR (id="calculator" -- embedded in residential.html)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Heading: "Get a starting price in under 2 minutes."
+Sub: "For one-off residential cleans. All prices are starting
+from prices -- your confirmed price agreed within 2 hours."
+
+SCOPE (enforce strictly):
+  Calculator handles: one-off standard clean, one-off deep clean.
+  Does NOT handle: regular cleaning, periodic cleaning,
+  commercial, EOT, post-construction.
+
+All maths silent in background on every interaction.
+Quote appears INSTANTLY when client clicks final button.
+Client never sees: hourly rate, hours, multipliers, profit.
+All values read from localStorage "clearline_pricing_v2" first.
+const quoteState = {}
+Progress bar var(--cl-accent). Back button from Step 2.
+One step visible at a time. Smooth CSS transitions.
+
+---
+STEP 1 -- Clean Level
+---
+Heading: "What type of clean do you need?"
+
+TWO large tap cards:
+  Standard Clean
+    "A thorough top-to-bottom clean of all main rooms and areas."
+    -> cleanType = "standard"
+
+  Deep Clean
+    "A detailed clean including hard-to-reach areas, inside
+     appliances, and accumulated build-up."
+    -> cleanType = "deep"
+
+Below cards, one small elegant info line:
+  "Looking for regular or periodic cleaning?
+   Contact us to discuss -- we'll advise the right starting point."
+  Link -> contact.html
+
+---
+STEP 2 -- Property Type and Rooms
+---
+Heading: "Tell us about your property."
+
+PROPERTY TYPE selector (four tap cards at top):
+  House | Flat / Apartment | HMO / Shared | Other
+
+Then four room count pickers (circle minus | number | circle plus):
+  Circles var(--cl-primary).
+  Bedrooms     (0-8,  default 2)
+  Bathrooms    (0-5,  default 1)
+  Kitchens     (0-2,  default 1)
+  Living Rooms (0-4,  default 1)
+
+Live text below pickers: "Estimated cleaning time: X.X hours"
+
+JS formula (silent, runs on every change):
+  standardHours = 0.25+(bed*0.7)+(bath*0.8)+(kit*0.7)+(liv*0.4);
+  deepHours = Math.round(standardHours*1.6*10)/10;
+  chargeableHours = cleanType==="deep" ? deepHours : standardHours;
+Store: propertyType, bedrooms, bathrooms, kitchens, livingRooms,
+       chargeableHours in quoteState.
+Recalculate provisionalTotal silently on every change.
+
+---
+STEP 3 -- Property Condition (TWO QUESTIONS, ONE SCREEN)
+---
+Both questions shown on same step. Both must be answered.
+Combined answer drives conditionMultiplier.
+
+QUESTION A -- Last professionally cleaned:
+Heading: "When was the property last professionally cleaned?"
+Sub: "This helps us bring the right products and team."
+Four tap cards (select one):
+  Within the last month          -> lastMultiplier = 1.0
+  1 to 3 months ago              -> lastMultiplier = 1.15
+  3 to 6 months ago              -> lastMultiplier = 1.30
+  Over 6 months / never          -> lastMultiplier = 1.50
+
+QUESTION B -- Current state:
+Heading: "How would you describe the current state of the property?"
+Sub: "Be honest -- it helps us give you an accurate starting price."
+Three tap cards (select one):
+  Well Maintained
+    "Generally tidy, cleaned regularly, no significant build-up."
+    stateMultiplier = 1.0
+  Moderately Dirty
+    "Some build-up, areas needing extra attention."
+    stateMultiplier = 1.25
+  Extremely Dirty
+    "Heavy soiling, significant build-up throughout."
+    stateMultiplier = 1.60
+
+COMBINED MULTIPLIER:
+  conditionMultiplier = Math.max(lastMultiplier, stateMultiplier);
+  Store in quoteState.conditionMultiplier.
+  Recalculate provisionalTotal silently.
+
+DEEP CLEAN RECOMMENDATION:
+Trigger when: lastCleaned is "overdue" or "longterm"
+OR propertyState is "moderate" or "heavy".
+
+Show banner immediately below both question blocks:
+  "We'd recommend starting with a deep clean.
+   If your property needs more than routine maintenance, we
+   recommend starting with a deep clean before moving to a
+   regular or periodic schedule."
+  [Switch to Deep Clean] -> sets cleanType="deep", recalculates.
+  [Keep Standard Clean]  -> dismisses banner, continues.
+
+---
+STEP 4 -- Photo or Description
+---
+Heading: "Help us prepare for your visit."
+Sub: "More detail means a more accurate starting price for you."
+
+TWO TOGGLE TABS (client can fill in both):
+
+TAB 1 -- Upload Photos (default):
+  "A photo helps us confirm your starting price and bring the
+   right products and team."
+  Drag-drop zone, accept="image/*" multiple, thumbnails.
+  base64 array -> quoteState.photos
+  Note: "JPG, PNG, HEIC accepted. Max 5MB per photo."
+
+TAB 2 -- Describe the Property:
+  Textarea (5 rows).
+  Placeholder: "e.g. 3-bed flat, not cleaned for a year, one dog,
+  kitchen worktops greasy, bathroom tiles need attention..."
+  -> quoteState.description
+
+"Skip this step" muted link. Nothing required.
+
+---
+STEP 5 -- Add-On Specialist Services (optional)
+---
+Heading: "Would you like to add any specialist services?"
+Sub: "Select 2 or more and save up to 30%."
+When 2+ selected: green animated banner "Bundle saving applied -- X% off"
+
+ADD-ON CARDS (2-column grid, all from £X):
+  1. Carpet Cleaning        from £45/room  [qty 1-6]
+  2. Oven Cleaning          from £55
+     Dropdown: Single £55 | Double £75 | Range £95
+     Nested (if oven): Hob +£15 | Extractor Fan +£20
+  3. Fridge Cleaning        from £30
+     Dropdown: Fridge £30 | Fridge-Freezer £35
+  4. Kitchen Deep Clean     from £65
+  5. Upholstery             from £5/item
+     Rows: Dining chair £5-£8 (1-12) | Armchair £25 (1-4) |
+     2-seater £45 | 3-seater £60 | Modular £85
+  6. Mattress               from £30
+     Size+qty: Single £30 | Double £45 | King £55 | Super King £65
+  7. Internal Windows       from £25
+  8. Stair Carpet           from £30 [qty 1-4]
+
+BUNDLE DISCOUNT (by addon types not quantities):
+  1 type  -> 20% off addon subtotal
+  2 types -> 25% off addon subtotal
+  3+ types-> 30% off addon subtotal
+
+Live total at bottom:
+  "Add-ons: from £X | Bundle saving: -£X | Running total: from £X"
+
+---
+STEP 6 -- Your Details
+---
+Heading: "Almost done."
+  Full Name | Email | Phone
+  Postcode (required, must start AB -- hard block if not)
+  Preferred Start Date (min today)
+  Additional Notes (optional)
+  GDPR checkbox -> privacy-policy.html
+  "Get My Starting Price ->" full width var(--cl-accent)
+Inline red validation under each invalid field.
+
+---
+STEP 7 -- Starting Price Result (INSTANT)
+---
+INTERNAL PRICING (never shown to client):
+  const HOURLY_RATE = 25; // read from clearline_pricing_v2 first
+  baseCharge = chargeableHours * HOURLY_RATE * conditionMultiplier;
+  baseCharge = Math.round(baseCharge*2)/2;
+  addonsSubtotal = sum(addon fromPrices * quantities);
+  bundleDiscount = addonsSubtotal * getBundleRate(addonTypeCount);
+  total = baseCharge + addonsSubtotal - bundleDiscount;
+  displayPrice = Math.round(total*2)/2;
+
+  function getBundleRate(n) {
+    if (n >= 3) return 0.30;
+    if (n === 2) return 0.25;
+    if (n === 1) return 0.20;
+    return 0;
+  }
+
+CLIENT SEES:
+Large var(--cl-accent) Nunito 800:
+  "Starting from £[displayPrice]"
+Muted sub: "We'll review your details and confirm within 2 hours."
+
+Line breakdown (non-zero only):
+  [Service] -- [type]: from £[baseCharge]
+  [Each addon]: from £[amount]
+  Bundle saving: -£[discount] (green)
+  ---------------------------
+  Estimated total: from £[displayPrice] (bold)
+
+Included summary:
+  Tick [X] bedrooms | [X] bathrooms | [X] kitchens |
+  [X] living rooms | each addon | all products included |
+  fully insured team
+
+AMBER NOTICE BOX:
+  "This is a starting price based on the information provided.
+   Your confirmed price will be agreed within 2 hours after we
+   review your details. Any adjustment will be discussed before
+   work begins. No obligation."
+
+REGULAR CLEANING PROMPT (soft info card below notice):
+  "Planning to keep your home this way?
+   If you would like to arrange regular or periodic cleaning,
+   we are happy to discuss the options."
+  Link: "Contact us about regular cleaning" -> contact.html
+
+TWO BUTTONS:
+  "Confirm and Request This Booking" var(--cl-accent) full width
+  -> thank-you screen
+  "Call to Discuss: 01224 600336" var(--cl-orange) full width
+  -> tel:01224600336
+
+THANK-YOU SCREEN:
+  "Thank you, [name]. Starting price received.
+   We will confirm your booking details within 2 hours at [email].
+   We look forward to taking care of your home."
+
+━━━ FAQ (residential.html) ━━━
+Accordion. Five items.
+  Q: What is the difference between a standard and deep clean?
+  Q: How long does a clean take?
+  Q: Do I need to provide products?
+  Q: Do you offer regular cleaning?
+  A for regular: "Yes. Regular and periodic cleaning is arranged
+  by discussion. Contact us and we will advise on the right
+  schedule for your home. If your property needs more than routine
+  maintenance, we recommend starting with a deep clean first."
+  Q: What areas do you cover?
+
+━━━ CTA ━━━
+"Request a Tailored Quote" -> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              commercial.html — COMMERCIAL CLEANING                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+STRUCTURE:
+  1. Hero
+  2. Who it is for
+  3. What is included
+  4. Tailored quote form / contact
+  5. FAQ
+  6. CTA
+
+NO CALCULATOR. All commercial enquiries -> contact.html.
+
+HERO: "Commercial cleaning that keeps your business presentable."
+
+WHO IT IS FOR:
+  Office cleaning | Business premises cleaning |
+  Contract cleaning | Shared space cleaning
+
+WHAT IS INCLUDED:
+  Regular scheduled visits | One-off deep cleans | Contract cleaning
+  Washroom maintenance | Shared building cleaning | Flexible hours
+
+WHY TAILORED:
+  "Commercial cleaning is priced based on your specific space,
+   schedule, and requirements. We do not use an online calculator
+   for commercial work -- instead we provide a tailored quote
+   based on a brief conversation or site visit."
+
+FAQ: Five items (office hours, contracts, size, response time, areas)
+CTA: "Request a Tailored Quote" -> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              end-of-tenancy.html — END OF TENANCY                   ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+STRUCTURE:
+  1. Hero
+  2. What is included
+  3. Who it is for
+  4. Tailored quote
+  5. FAQ
+  6. CTA
+
+NO CALCULATOR. All EOT enquiries -> contact.html.
+
+HERO: "Move-out cleaning that gives you the best chance of a full
+deposit return."
+
+WHAT IS INCLUDED:
+  Move-out cleaning | Landlord cleaning | Letting agent standard |
+  Re-clean guarantee
+
+WHO IT IS FOR: Tenants | Landlords | Letting agents
+
+RE-CLEAN GUARANTEE SECTION:
+  "If the letting agent is not satisfied with the standard, we
+   will return and re-clean at no additional cost."
+
+FAQ: Five items (re-clean guarantee, letting agent standard,
+deposit, timing, areas)
+CTA: "Request a Tailored Quote" -> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                 airbnb.html — AIRBNB CLEANING                       ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+STRUCTURE:
+  1. Hero
+  2. What it covers
+  3. Fast turnaround
+  4. Calculator (same structure as residential, adapted)
+  5. Frequency-based support section
+  6. FAQ
+  7. CTA
+
+HERO: "Seamless changeover cleaning for Aberdeen short-let hosts."
+
+WHAT IT COVERS:
+  Turnover cleaning | Short-let cleaning | Fast reset between stays
+  Linen coordination | Guest-ready presentation
+
+FAST TURNAROUND:
+  "We coordinate around your booking calendar. No chasing.
+   No missed changeovers. Consistent standard every time."
+
+CALCULATOR (adapted from residential, serviceType="airbnb"):
+  Same 7-step structure as residential calculator EXCEPT:
+  Step 1 is skipped (always standard clean, changeover only).
+  Step 2: rooms (same pickers).
+  Step 3: condition questions (same -- but note for Airbnb:
+    "How would you describe the current state after last guests?")
+  Step 4: photo/description.
+  Step 5: add-ons (same list).
+  Step 6: details (same).
+  Step 7: result (same format, serviceType="airbnb" in label).
+
+FREQUENCY SUPPORT:
+  "If you need regular changeover support, we can arrange
+   an ongoing schedule around your booking calendar.
+   Contact us to discuss."
+  CTA: "Discuss ongoing support" -> contact.html
+
+FAQ: Five items
+CTA: "Get a Starting Price" -> scroll to calculator
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║          post-construction.html — POST-CONSTRUCTION                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+STRUCTURE:
+  1. Hero
+  2. Service types
+  3. Who it is for
+  4. Tailored quote
+  5. FAQ
+  6. CTA
+
+NO CALCULATOR. All post-construction -> contact.html.
+
+HERO: "Post-construction cleaning that gets your project ready
+for handover."
+
+SERVICE TYPES:
+  Builder's Clean | Sparkle Clean | Handover Clean | Renovation Clean
+
+AEO CONTENT:
+  "What is a builder's clean?" -- First stage after construction.
+  Removes dust, plaster, and debris.
+  "What is a sparkle clean?" -- Final detailed clean before handover.
+  Every surface polished to presentation standard.
+
+WHO IT IS FOR: Builders | Developers | Contractors | Homeowners
+
+FAQ: Five items (builder's vs sparkle, timelines, debris, areas,
+quote process)
+CTA: "Request a Tailored Quote" -> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              specialist.html — SPECIALIST CLEANING                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+STRUCTURE:
+  1. Hero
+  2. Service cards (all specialist services with from prices)
+  3. Calculator / booking link
+  4. FAQ
+  5. CTA
+
+HERO: "Specialist cleaning services for every room in your home."
+
+SERVICE CARDS (with from prices, "Book Now" -> booking.html):
+  Oven Cleaning            from £55
+  Carpet Cleaning          from £45 per room
+  Upholstery Cleaning      from £25
+  Mattress Cleaning        from £30
+  Appliance Cleaning       from £30
+  Kitchen Deep Clean       from £65
+  Internal Windows         from £25
+  Stair Carpet             from £30
+
+TWO CTAs:
+  "Book a Specialist Service" -> booking.html
+  "Request a Tailored Quote" -> contact.html
+
+FAQ: Five items (standalone or combined, products, areas,
+duration, bundles)
+CTA: "Book Online" -> booking.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                 about.html — ABOUT CLEARLINE                        ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+HERO: "A cleaning service built around reliability."
+
+BRAND STORY:
+  ClearLine Cleaning Group is a professional cleaning company based
+  in Aberdeen, created to solve one of the most common problems in
+  the industry -- unreliable service. Too many businesses, landlords,
+  and property professionals struggle with cleaning providers that
+  miss appointments, deliver inconsistent results, or fail to respond
+  when it matters most. We built ClearLine differently. Our focus is
+  not just on cleaning, but on delivering a service you can depend
+  on -- one that shows up on time, communicates clearly, and maintains
+  consistent standards across every visit.
+
+VALUES: Reliability | Quality | Discretion | Communication | Standards
+
+WHO WE WORK WITH:
+  Homeowners | Landlords | Letting agents | Offices | Businesses |
+  Contractors | Developers | Short-let hosts
+
+TRUST SIGNALS:
+  Fully insured | Re-clean guarantee | Aberdeen based |
+  Responsive communication
+
+CTA: "Request a Tailored Quote" -> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                     faq.html — FAQ                                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Heading: "Answers to common questions about ClearLine."
+Six grouped sections. Accordion within each group.
+Answers in complete sentences. Premium tone throughout.
+
+GROUP 1 -- About Services:
+  Q: What cleaning services does ClearLine offer?
+  Q: Do you offer regular and periodic cleaning?
+  A: "Yes. Regular and periodic cleaning is arranged by discussion.
+     Contact us and we will recommend the most suitable schedule for
+     your property. If your property needs more than routine
+     maintenance, we recommend starting with a deep clean before
+     moving to a regular or periodic schedule."
+  Q: Can I add specialist services to any clean?
+  Q: Do you clean after construction work?
+
+GROUP 2 -- Booking and Quotes:
+  Q: How does the quote process work?
+  A: "For residential and Airbnb cleaning, you can get a starting
+     price using our online calculator. For commercial, end of
+     tenancy, and post-construction, we provide tailored quotes
+     based on your specific requirements."
+  Q: Are your prices fixed?
+  A: "All prices shown are starting prices. Your confirmed price
+     is agreed within 2 hours after we review your details. Any
+     adjustment is discussed before work begins."
+  Q: How quickly do you respond?
+
+GROUP 3 -- Payment:
+  Q: How do I pay?
+  Q: Do you require a deposit?
+  Q: What is your cancellation policy?
+
+GROUP 4 -- Quality and Trust:
+  Q: Are your cleaners fully insured?
+  Q: Do you bring products and equipment?
+  Q: Do you offer a re-clean guarantee?
+
+GROUP 5 -- Coverage:
+  Q: What areas do you cover?
+  Q: Do you travel outside Aberdeen?
+
+GROUP 6 -- Construction and Commercial:
+  Q: What is the difference between a builder's clean and sparkle?
+  Q: Can you provide regular commercial contracts?
+
+CTA: "Still have a question? Speak to the team." -> contact.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              contact.html — CONTACT / BOOK                          ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+HERO: "Request a tailored quote or get in touch."
+Sub: "Tell us what you need and we will guide you to the right
+service for your property."
+
+TWO-COLUMN LAYOUT desktop. Single column mobile.
+
+LEFT COLUMN -- Contact Info:
+  Phone: 01224 600336 (tel link)
+  Email: info@clearlineclean.co.uk (mailto link)
+  Hours: Monday-Friday, 8am-6pm
+  Muted note: "We respond within 2 hours during business hours."
+
+  WHATSAPP BUTTON (prominent, full width of column):
+    Background: #25D366
+    Text: "Chat on WhatsApp" (white, Nunito 700)
+    href="https://wa.me/441224600336" target="_blank"
+    Min 52px tall. Hover: slightly darker green.
+
+  Social icons: Facebook | TikTok | LinkedIn
+
+RIGHT COLUMN -- Enquiry Form:
+  Property type (dropdown):
+    Private home | Flat / apartment | HMO |
+    Office or business | Post-construction / development | Other
+  Service needed (multi-select chips):
+    Residential Cleaning | Commercial Cleaning |
+    End of Tenancy | Airbnb Cleaning |
+    Post-Construction | Specialist Services |
+    Regular Cleaning | Periodic Cleaning
+  Frequency if regular (dropdown -- only shown if Regular or
+  Periodic chip selected):
+    Weekly | Fortnightly | Monthly | To be discussed
+  Approximate size (dropdown)
+  Postcode (text)
+  Preferred contact method (radio): Email | Phone | WhatsApp
+  Full Name | Email | Phone
+  Additional notes (textarea, optional)
+  GDPR checkbox -> privacy-policy.html
+  "Submit Your Enquiry" var(--cl-accent) full width
+
+  JS pre-fill from sessionStorage if arriving from quote widget.
+  On submit: hide form, show thank-you:
+  "Thank you, [name]. We have received your enquiry and will
+   be in touch within 2 hours."
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║         booking.html — BOOKING PORTAL (Booking Koala style)         ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+PURPOSE: Specialist add-on services AND regular residential cleans.
+Handles: Oven, carpet, mattress, upholstery, appliance, windows,
+         weekly residential, fortnightly residential.
+Not for: commercial, EOT, post-construction (all -> contact.html).
+
+DESIGN PHILOSOPHY (Booking Koala-inspired):
+  Clean, modern, mobile-first booking interface.
+  One step at a time. Clear progress. Easy back/forward.
+  Services feel like a curated menu, not a form.
+  Bundling feels like a natural upgrade, not a hard upsell.
+  Discounts appear automatically — no code required for frequency.
+  Calendar is premium, spacious, tap-friendly.
+  Summary bar always visible so client knows their total.
+  localStorage-safe — refresh does not lose progress.
+
+FIVE-STEP WIZARD:
+  1. Booking Type
+  2. Select Services or Cleaning Details
+  3. Date, Time and Frequency
+  4. Your Details
+  5. Confirm and Pay
+
+Progress bar top: var(--cl-accent). Smooth CSS slide transitions.
+Back button from Step 2 onwards. All state in bookingState = {}.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1 -- BOOKING TYPE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Heading: "What would you like to book?"
+
+THREE large elegant tap cards:
+
+CARD 1 -- Specialist Clean
+  Icon: ✨
+  "Oven cleaning, carpet cleaning, mattress cleaning, upholstery,
+   appliances, and more."
+  -> bookingType = "specialist" -> advance to Step 2A (service grid)
+
+CARD 2 -- Regular Home Clean
+  Icon: 🏠
+  "Weekly or fortnightly residential cleaning for your home."
+  Subtext: "Loyalty discounts unlock after consistent bookings."
+  -> bookingType = "regular" -> advance to Step 2B (clean details)
+
+CARD 3 -- Combined
+  Icon: 🔄
+  "Regular cleaning plus specialist add-ons in the same booking."
+  -> bookingType = "combined" -> advance to Step 2B then 2A
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2A -- SPECIALIST SERVICE SELECTION
+(shown when bookingType = "specialist" or "combined")
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Heading: "Select your specialist services."
+Sub: "Choose as many as you need. Discounts apply automatically."
+
+Elegant card grid, grouped by category.
+Multiple cards selectable simultaneously.
+Each card: name (Nunito 800 var(--cl-primary)) | one-line description |
+from £X | + / - qty buttons where applicable.
+Selected state: var(--cl-accent) border + small tick top-right.
+Unselected: var(--cl-border) border.
+
+OVEN AND KITCHEN:
+  Single Oven Clean         from £55
+  Double Oven Clean         from £75
+  Range Oven Clean          from £95
+  Hob Clean                 from £15  [shows only if oven selected]
+  Extractor Fan             from £20  [shows only if oven selected]
+  Kitchen Deep Clean        from £65
+
+CARPETS AND FLOORING:
+  Standard Room Carpet      from £45  [qty 1-10]
+  Stair Carpet              from £30  [qty 1-4]
+
+UPHOLSTERY:
+  Dining Chair              from £5   [qty 1-12]
+  Armchair                  from £25  [qty 1-4]
+  Two-Seater Sofa           from £45
+  Three-Seater Sofa         from £60
+  Modular / Corner Sofa     from £85
+
+MATTRESS:
+  Single Mattress           from £30  [qty 1-4]
+  Double Mattress           from £45  [qty 1-4]
+  King Mattress             from £55  [qty 1-2]
+  Super King Mattress       from £65  [qty 1-2]
+
+APPLIANCES:
+  Fridge                    from £30  [qty 1-3]
+  Fridge-Freezer            from £35  [qty 1-2]
+
+WINDOWS:
+  Internal Window Cleaning  from £25
+
+--- MULTI-SERVICE DISCOUNT (Booking Koala-style) ---
+Auto-applies. No code needed.
+15% off 2nd and each subsequent carpet, upholstery, or mattress
+service in the same booking.
+Trigger: as soon as 2+ of those types are selected.
+Show on card: original price crossed out in grey,
+discounted price in green below.
+Banner below grid (green, animated):
+  "Multi-service discount applied -- you are saving £X"
+Update live as selections change.
+
+--- BUNDLE PROMOTIONS ---
+Section below the service grid: "Popular Bundles -- Save 20%"
+Distinct styling from service cards (slightly elevated, bordered).
+Clicking auto-selects all services in the bundle at bundle price.
+Show: included services | normal total | bundle price | saving.
+
+Pre-built bundles:
+  Full Bedroom Bundle
+    King Mattress + Room Carpet + Internal Windows
+    Normal: £125 -> Bundle: £100 (Save £25)
+  Kitchen Revive Bundle
+    Single Oven + Hob + Extractor Fan + Kitchen Deep Clean
+    Normal: £155 -> Bundle: £124 (Save £31)
+  Full Home Refresh Bundle
+    Double Oven + Two-Seater Sofa + Double Mattress + Room Carpet
+    Normal: £230 -> Bundle: £184 (Save £46)
+
+Admin-created bundles (from localStorage "clearline_promotions"):
+  { id, name, emoji, services[], bundlePrice, active, expiryDate }
+  Show "Offer ends [date]" if expiry is set.
+  Render below pre-built bundles dynamically.
+
+--- COUPON CODE ---
+Collapsible section: "Have a promotional code?"
+Input + Apply button.
+Pre-built: WELCOME10 (10% off) | CARPET20 (20% carpet) |
+           SAVE15 (£15 off orders over £100)
+Admin-managed codes from localStorage "clearline_coupons".
+Support: percentage | fixed | service-specific | expiry | single-use.
+Valid: green tick + saving shown.
+Invalid: red error message.
+Coupon stacks on top of multi-service and bundle discounts.
+
+--- STICKY SUMMARY BAR (Step 2A, fixed bottom) ---
+Always visible. Updates live on every selection.
+  Services listed | quantities | individual prices
+  Multi-service saving (if any) | Bundle saving (if any) |
+  Coupon saving (if any) | Estimated total: from £X
+  "Final price confirmed on the day based on condition and scope."
+Mobile: collapsed to total only + "See breakdown" tap.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2B -- REGULAR CLEAN DETAILS
+(shown when bookingType = "regular" or "combined")
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Heading: "Tell us about your home."
+Sub: "We will use this to prepare the right team and confirm
+your starting price."
+
+PROPERTY TYPE (four tap cards):
+  House | Flat / Apartment | HMO / Shared | Other
+
+ROOM COUNT PICKERS (same as calculator):
+  Bedrooms (0-8, default 2) | Bathrooms (0-5, default 1)
+  Kitchens (0-2, default 1) | Living Rooms (0-4, default 1)
+
+CLEAN TYPE (two tap cards):
+  Standard Clean | Deep Clean
+
+FREQUENCY SELECTION:
+Heading: "How often would you like cleaning?"
+Sub: "Regular bookings unlock loyalty discounts over time."
+
+Three large frequency cards:
+
+  CARD 1 -- Weekly
+    "Every week, same day and time."
+    Discount badge: "5% loyalty discount unlocks after 8 weeks"
+    -> frequency = "weekly"
+
+  CARD 2 -- Fortnightly
+    "Every two weeks, same day and time."
+    Discount badge: "5% loyalty discount unlocks after 12 weeks"
+    -> frequency = "fortnightly"
+
+  CARD 3 -- Other Schedule
+    "Monthly, or something else entirely."
+    "We can work around your needs -- get in touch to discuss."
+    -> Does NOT advance wizard.
+    -> Shows inline message:
+    "For monthly or custom cleaning schedules, we prefer to
+     have a brief conversation to make sure we get it right.
+     We can accommodate most arrangements."
+    Button: "Contact us to discuss" -> contact.html
+    Back button.
+
+LOYALTY DISCOUNT LOGIC (JS, transparent to client):
+  Store bookingState.frequency = "weekly" or "fortnightly"
+  Store bookingState.loyaltyWeeksRequired = 8 (weekly) or 12 (fortnightly)
+  Apply discount: 5% off from price after required weeks.
+  For first booking: show as pending discount, not yet applied.
+  Display: green info card below frequency selection:
+    "Your loyalty discount of 5% will unlock automatically
+     after [X] consecutive [weekly/fortnightly] bookings.
+     No codes. No asking. It just happens."
+  This is shown for information only -- not applied to first booking.
+  Admin can edit discount % and week threshold in Pricing Manager.
+
+If bookingType = "combined": after completing Step 2B,
+advance to Step 2A to select specialist services as well.
+Combined summary bar shows both the regular clean price
+and specialist services total.
+
+PROPERTY CONDITION (same as calculator Step 3, simplified):
+Two quick questions below room pickers:
+
+Q1: Last professionally cleaned?
+  Within 1 month | 1-3 months | 3-6 months | Over 6 months/never
+  (same multipliers as calculator)
+
+Q2: Current state?
+  Well Maintained | Moderately Dirty | Extremely Dirty
+  (same multipliers as calculator)
+
+Deep clean recommendation banner fires on same conditions.
+"We'd recommend starting with a deep clean first. This gets
+everything to the right standard before regular visits begin."
+[Switch to Deep Clean] | [Keep Standard]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3 -- DATE, TIME AND FREQUENCY CONFIRMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CALENDAR (full monthly, Booking Koala-style):
+  Premium, spacious. Prev/next month navigation arrows.
+  Mon-Fri only. Past dates unselectable (greyed).
+  Available: white bg, soft var(--cl-border).
+  Fully booked: light grey, "Fully Booked" label.
+  Admin-blocked: grey, unselectable.
+  Selected: var(--cl-accent) bg, white text, rounded.
+
+  const BLOCKED_DATES = []; // ISO YYYY-MM-DD -- admin-managed
+  const BOOKED_SLOTS  = []; // {date, time} -- admin-managed
+
+For REGULAR bookings (weekly/fortnightly):
+  After selecting first date, show recurring preview:
+  "Your upcoming bookings will be:"
+  List next 4 occurrences with dates.
+  e.g. "Tue 3 June | Tue 10 June | Tue 17 June | Tue 24 June"
+  Client can see the pattern clearly before confirming.
+  These future dates are shown greyed in the calendar too.
+
+TIME SLOTS (shown after date selected):
+  Horizontal pill row: 8am 9am 10am 11am 12pm 1pm 2pm 3pm 4pm
+  Horizontal scroll on mobile.
+  Available: white + var(--cl-border).
+  Booked: light grey, strikethrough, unselectable.
+  Selected: var(--cl-accent) bg, white text.
+
+DURATION BLOCKING (internal, never shown):
+  Single Oven:60 | Double:90 | Range:120 | Hob:30 | Extractor:30
+  Room Carpet:60 | Stair:45 | Chair:15 | Armchair:45
+  2-seat:60 | 3-seat:75 | Modular:90
+  Single/King Mattress:45 | Double:60 | Super King:75
+  Fridge:45 | Fridge-Freezer:60 | Windows:45 | Kitchen DC:120
+  Regular clean: based on room count * avg time per room.
+  New bookings immediately added to BOOKED_SLOTS in localStorage.
+
+"Can't find a suitable time? Call 01224 600336."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4 -- YOUR DETAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+First Name | Surname | Email | Phone | Postcode | Notes (optional)
+Postcode: soft warning if not AB (allow to continue).
+
+DYNAMIC NOTES PLACEHOLDER (changes per booking type):
+  Specialist: describe condition of items being cleaned
+  Regular: anything we should know about your home
+  Combined: combined prompts
+
+For REGULAR bookings only: show access note field:
+  "Key safe, spare key, or you will be home? Please describe
+   how we access the property on cleaning days."
+
+Terms checkbox -> terms.html (required, disables Next until ticked).
+GDPR checkbox -> privacy-policy.html (required).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 5 -- CONFIRM AND PAY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BOOKING SUMMARY (elegant, clear):
+  All services + quantities + individual prices
+  Frequency (if regular) + first date + recurring dates preview
+  All discounts shown individually:
+    Multi-service saving: -£X
+    Bundle saving: -£X
+    Coupon saving: -£X (if applied)
+  Estimated total: from £X
+  Client name | postcode | date | time
+
+LOYALTY DISCOUNT NOTICE (if regular clean selected):
+  Green info card:
+  "Your 5% loyalty discount will unlock automatically after
+   [X] consecutive bookings. We will apply it without you
+   needing to do anything."
+
+PAYMENT SECTION:
+Heading: "Secure your booking with a 50% deposit."
+
+FIVE PAYMENT TABS:
+
+  TAB 1 -- Card via Stripe
+    When Stripe key set in admin Settings:
+      Load Stripe.js dynamically.
+      Render Stripe Card Element in styled container.
+      "Pay £[depositAmount] by card" button.
+      CODE COMMENT: key from clearline_settings.stripeKey
+    When not configured:
+      Elegant disabled card: "Card payments coming soon."
+      Grey button. Informational only.
+
+  TAB 2 -- Apple Pay
+    Via Stripe Payment Request API (Stripe key + HTTPS required).
+    Apple Pay button rendered when available.
+    Fallback: "Available when card payments are activated."
+
+  TAB 3 -- Google Pay
+    Via Stripe Payment Request API (same as Apple Pay).
+    Google Pay button rendered when available.
+    Same fallback.
+
+  TAB 4 -- PayPal
+    When PayPal Client ID set in admin Settings:
+      Load PayPal JS SDK dynamically.
+      PayPal Smart Button renders.
+    When not configured:
+      Disabled placeholder: "PayPal coming soon."
+
+  TAB 5 -- Bank Transfer (always available)
+    Account Name:   ClearLine Cleaning Group
+    Sort Code:      [YOUR SORT CODE]   <- admin fills in Settings
+    Account Number: [YOUR ACCOUNT NUMBER]
+    Reference:      [LastName][Date] e.g. Smith27June
+    "Reply to your confirmation email to lock in your slot."
+    Balance due within 24 hours of completion.
+
+NOTE BELOW TABS:
+"All card payments processed securely via Stripe.
+ClearLine does not store your card details."
+
+AMBER NOTICE:
+"All prices shown are starting prices. Your confirmed price
+is agreed before any work begins. Any adjustment will be
+discussed with you in advance."
+
+SUBMIT BUTTON:
+"Confirm Booking Request" -> var(--cl-accent) full width
+-> loading spinner -> THANK-YOU SCREEN:
+
+THANK-YOU SCREEN:
+  Large tick animation (var(--cl-success) green).
+  "Booking Request Received."
+  For regular bookings: "Your [weekly/fortnightly] cleaning
+  schedule has been requested starting [date]."
+  For specialist: "Your specialist booking has been requested
+  for [date] at [time]."
+  "Your invoice and next steps will arrive within a few minutes
+   at [email]."
+  Contact: 01224 600336 | info@clearlineclean.co.uk
+  "Back to ClearLine Website" -> index.html
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              admin.html — VISUAL ADMIN CMS DASHBOARD                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Login: "clearlineadmin" / "Admin2025!" (sessionStorage)
+CODE COMMENT: Replace with real server-side auth before launch.
+Layout: fixed sidebar (#0d0d1a, 240px) + main (#f4f6fb).
+Mobile: collapsible sidebar.
+WARNING BANNER (amber, always visible):
+  "Demo mode -- all data stored locally. Connect backend before go-live."
+
+SIDEBAR NAV:
+  Dashboard | Bookings | Quote Requests | Website Editor |
+  Pricing Manager | Promotions and Bundles | Services |
+  Availability | Team | Settings and Integrations
+
+━━━ DASHBOARD ━━━
+Metric cards (2x2): Bookings This Month | Pending Quotes |
+Confirmed This Week | Revenue This Month (£)
+Recent Activity feed (last 5).
+Chart.js bar chart: bookings by service type.
+Quick actions: Block Date | Add Booking | View Quotes | Edit Prices.
+
+━━━ BOOKINGS ━━━
+Table: Name | Service | Date | Time | Postcode | Total | Status | Actions
+Badges: Pending | Deposit Received | Confirmed | Completed | Cancelled
+Filter/search. "+ New Booking" modal. Export CSV.
+5 sample Aberdeen bookings.
+
+━━━ QUOTE REQUESTS ━━━
+Table: Name | Service | Property | Condition | Photo? | Quote | Status
+"Convert to Booking" | "View Details" modal (photo + description).
+5 sample requests.
+
+━━━ WEBSITE EDITOR (Visual CMS -- sub-tabs) ━━━
+
+TAB: BRANDING
+  Logo upload (base64 -> clearline_content.logo).
+  Tagline | Business name.
+  Live preview.
+
+TAB: COLOURS
+  Six colour pickers:
+    Primary Steel Blue | Accent Purple | Orange Accent |
+    Background | Text Colour | Footer Background
+  Live mini-page preview (real-time CSS var update).
+  "Save Colours" -> localStorage "clearline_theme"
+  "Reset to Defaults"
+
+TAB: TYPOGRAPHY
+  Heading font dropdown (Nunito | Playfair Display | Lato |
+  Montserrat | Inter | DM Sans | Cormorant Garamond)
+  Body font dropdown (same options)
+  Base size slider 14-20px | Heading multiplier 1.5x-3.0x
+  Letter spacing 0-0.1em | Line height 1.4-2.0
+  Live preview. "Save Typography" -> clearline_theme.
+
+TAB: HOMEPAGE
+  Hero: headline | subheadline | bg style | CTA texts + URLs
+  Service preview cards: 6 editable (name | desc | link | toggle)
+  Testimonials: up to 12 (quote | author | area | service | stars)
+  FAQ teaser: 4 editable Q&A pairs
+  CTA band: heading | button text + URL
+  "Save Homepage" -> clearline_content.
+
+TAB: COPY AND TEXT
+  Hero copy per page (all 8 pages)
+  Business info: name | phone | email | address | hours
+  Response time promise
+  "Save Copy" -> clearline_content.
+
+TAB: IMAGES
+  Image slots for every CSS placeholder:
+    Home hero | 3 service split cards | about bg |
+    6 service page heroes
+  Each: current preview | URL input | alt text
+  "Save Images" -> clearline_content.
+
+TAB: NAVIGATION
+  Editable nav list. Drag to reorder.
+  Label | URL | visible toggle
+  Services dropdown items (editable, same structure)
+  CTA button: text | URL
+  "Save Navigation" -> clearline_content.
+
+TAB: FOOTER
+  Tagline | link columns | social URLs | copyright | legal URLs
+  "Save Footer" -> clearline_content.
+
+TAB: SEO
+  Per page: meta title (60 char) | meta description (160 char)
+  OG image URL | live Google preview
+  "Save SEO" -> clearline_seo.
+
+━━━ PRICING MANAGER ━━━
+Writes to localStorage "clearline_pricing_v2".
+All pages read this key on load.
+CODE COMMENT: "In production sync to backend API."
+
+CALCULATOR SETTINGS:
+  Hourly rate £: [default 25.00]
+  Deep clean multiplier: [default 1.6]
+  Room time weights: base 0.25 | bed 0.7 | bath 0.8 | kit 0.7 | liv 0.4
+  Condition multipliers:
+    last cleaned: 1.0 | 1.15 | 1.30 | 1.50
+    property state: 1.0 | 1.25 | 1.60
+    combined: Math.max of both
+
+SPECIALIST SERVICE PRICES (from £):
+  Ovens: Single 55 | Double 75 | Range 95 | Hob 15 | Extractor 20
+  Carpet: Room 45 | Stairs 30
+  Upholstery: Chair 6 | Armchair 25 | 2-seat 45 | 3-seat 60 | Mod 85
+  Mattress: Single 30 | Double 45 | King 55 | Super King 65
+  Appliances: Fridge 30 | Fridge-Freezer 35
+  Add-ons: Windows 25 | Kitchen DC 65
+
+DISCOUNTS:
+  Multi-service: [default 15%]
+  Bundle: [default 20%]
+  Addon bundle: 1 type 20% | 2 types 25% | 3+ types 30%
+"Save Pricing" -> green success toast.
+
+━━━ PROMOTIONS AND BUNDLES ━━━
+Writes to clearline_promotions and clearline_coupons.
+Read by booking.html dynamically.
+
+BUNDLES:
+  Full list. "+ Create New Bundle" modal:
+    Name | Emoji | Services multi-select |
+    Bundle price | Saving (auto) | Active | Expiry date.
+  Pre-built: 3 bundles (editable). Edit/Delete per bundle.
+
+COUPON CODES:
+  Full list. "+ Create New Code" modal:
+    Code string (auto-generate option) | Type (% or £) |
+    Value | Service restriction | Min order | Max uses | Expiry.
+  Pre-built: WELCOME10 | CARPET20 | SAVE15. Edit/Delete per code.
+
+━━━ SERVICES ━━━
+All services. Edit name, description, price, duration inline.
+Active/Inactive toggle. Drag to reorder.
+"+ Add Custom Service". Saves to clearline_services.
+
+━━━ AVAILABILITY ━━━
+Monthly calendar: Available | Blocked (red) | Booked (purple)
+"Block Date" | "Unblock". Working days toggle.
+Business hours: start/end | Slot interval (30/60 min).
+Booked slots table. Syncs with booking.html via localStorage.
+
+━━━ TEAM ━━━
+Name | Role | Phone | Email | Status
+"+ Add Team Member" modal. 2 placeholder staff. Edit/Delete.
+
+━━━ SETTINGS AND INTEGRATIONS ━━━
+
+TAB: BUSINESS INFO
+  Name | Phone | Email | WhatsApp | Address | Coverage | Hours
+
+TAB: PAYMENT SETTINGS
+  Bank Account Name | Sort Code | Account Number
+  Reference Format | Deposit % (default 50%)
+
+TAB: PAYMENT GATEWAYS
+  Stripe Publishable Key -> activates Card + Apple Pay + Google Pay
+  PayPal Client ID -> activates PayPal
+  Revolut API Key (placeholder)
+  Note: "Secret keys server-side only before go-live."
+
+TAB: NOTIFICATIONS
+  Notification email | Toggle per event type
+  CODE COMMENT: connect EmailJS or Resend to activate.
+
+TAB: INTEGRATIONS
+  Google Analytics ID (analytics consent only)
+  Facebook Pixel ID (marketing consent only)
+  GTM ID | Google Reviews embed | Custom CSS textarea
+
+TAB: ADMIN ACCESS
+  Username | New Password | Confirm Password
+  CODE COMMENT: use server-side auth before production.
+
+
+=============================================================
+LOCALSTORAGE ARCHITECTURE
+=============================================================
+
+"clearline_theme"         CSS vars, fonts
+"clearline_content"       text, images, nav, footer
+"clearline_pricing_v2"    all prices
+"clearline_promotions"    bundles
+"clearline_coupons"       coupon codes
+"clearline_services"      service list
+"clearline_settings"      business info, payment config
+"clearline_seo"           meta titles/descriptions
+"clearline_bookings"      bookings data
+"clearline_quotes"        quote requests
+"clearline_cookie_consent"cookie consent state
+"clearline_booking_draft" booking.html in-progress state
+BLOCKED_DATES, BOOKED_SLOTS managed by Availability section.
+
+
+=============================================================
+FINAL TECHNICAL RULES
+=============================================================
+
+CALCULATOR SCOPE -- ENFORCE EVERYWHERE:
+  Residential one-off (standard or deep): YES
+  Airbnb changeover: YES
+  Specialist add-ons: YES (booking.html)
+  Regular / periodic cleaning: NO -> contact.html ALWAYS
+  Commercial: NO -> contact.html ALWAYS
+  EOT: NO -> contact.html ALWAYS
+  Post-construction: NO -> contact.html ALWAYS
+
+REGULAR CLEANING WORDING -- USE EXACTLY:
+  "If your property needs more than routine maintenance, we
+   recommend starting with a deep clean before moving to a
+   regular or periodic schedule."
+  Appears: residential.html (regular and periodic sections),
+  residential.html (FAQ answer), faq.html (FAQ answer).
+
+ALL PRICES: "from £X" / "starting from £X" / "estimated from £X"
+  NEVER fixed. NEVER definitive. NEVER guaranteed.
+
+DEEP CLEAN RECOMMENDATION:
+  Fires when lastCleaned is "overdue" or "longterm"
+  OR propertyState is "moderate" or "heavy".
+
+POSTCODE: AB required. Hard block calculator. Soft warning booking.
+
+WHATSAPP: https://wa.me/441224600336
+
+PAYMENT: Stripe = Card + Apple Pay + Google Pay in one key.
+All gateways disabled placeholders until configured in admin.
+
+CSS: all colours via var(--cl-*). Theme loader overrides on load.
+
+STATIC SITE: localStorage only.
+CODE COMMENT in all forms: "Connect backend before go-live."
+
+NO AREAS PAGE. NO SEPARATE REVIEWS PAGE.
+Testimonials live on index.html only.
+Reviews/trust signals referenced inline on service pages.
+
+=============================================================
+END OF DEFINITIVE PROMPT v6
+=============================================================
